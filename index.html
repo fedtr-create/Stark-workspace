@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>STARK INDUSTRIES // Personal Terminal</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<button id="muteBtn" class="icon-btn mute-btn" aria-label="Toggle sound">🔊</button>
+<div class="jarvis-caption" id="jarvisCaption" aria-live="polite"></div>
+
+<main id="app">
+
+  <!-- BOOT SCREEN -->
+  <section class="screen active" id="screen-boot" data-screen="boot">
+    <button class="skip-btn" id="skipBtn">SKIP INTRO ▸</button>
+    <div class="boot-wrap">
+      <div class="arc-reactor">
+        <div class="arc-ring"></div>
+        <div class="arc-core"></div>
+      </div>
+      <h1 class="title-main">STARK INDUSTRIES</h1>
+      <p class="title-sub">PERSONAL TERMINAL</p>
+      <div class="boot-log" id="bootLog" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- DESKTOP -->
+  <section class="screen" id="screen-desktop" data-screen="desktop">
+
+    <header class="topbar">
+      <div class="topbar-brand">S.I. // TERMINAL</div>
+      <div class="topbar-clock" id="clock">00:00:00</div>
+    </header>
+
+    <div class="sysinfo-strip" id="sysinfoStrip"></div>
+
+    <nav class="app-grid" id="appGrid">
+      <button class="app-tile" data-open="avengers">
+        <span class="app-tile-ico">◈</span><span>Avengers Database</span>
+      </button>
+      <button class="app-tile" data-open="quiz">
+        <span class="app-tile-ico">◉</span><span>MCU Knowledge Test</span>
+      </button>
+      <button class="app-tile" data-open="archives">
+        <span class="app-tile-ico">▣</span><span>Personal Archives</span>
+      </button>
+      <button class="app-tile" data-open="terminal">
+        <span class="app-tile-ico">▸</span><span>J.A.R.V.I.S. Terminal</span>
+      </button>
+    </nav>
+
+    <div class="notify-stack" id="notifyStack" aria-live="polite"></div>
+  </section>
+
+  <!-- AVENGERS DATABASE PANEL -->
+  <section class="screen panel-screen" id="screen-avengers" data-screen="avengers">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" data-close>◂ BACK</button>
+      <h2 class="panel-heading">AVENGERS DATABASE</h2>
+    </div>
+    <div class="panel-body" id="avengersList"></div>
+  </section>
+
+  <section class="screen panel-screen" id="screen-profile" data-screen="profile">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" id="profileBack">◂ BACK</button>
+      <h2 class="panel-heading" id="profileHeading">PROFILE</h2>
+    </div>
+    <div class="panel-body" id="profileBody"></div>
+  </section>
+
+  <!-- QUIZ PANEL -->
+  <section class="screen panel-screen" id="screen-quiz" data-screen="quiz">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" data-close>◂ BACK</button>
+      <h2 class="panel-heading">MCU KNOWLEDGE TEST</h2>
+    </div>
+    <div class="panel-body">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizFill"></div></div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+
+  <!-- ARCHIVES PANEL -->
+  <section class="screen panel-screen" id="screen-archives" data-screen="archives">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" data-close>◂ BACK</button>
+      <h2 class="panel-heading">PERSONAL ARCHIVES</h2>
+    </div>
+    <div class="panel-body" id="archivesList"></div>
+  </section>
+
+  <section class="screen panel-screen" id="screen-doc" data-screen="doc">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" id="docBack">◂ BACK</button>
+      <h2 class="panel-heading" id="docHeading">DOCUMENT</h2>
+    </div>
+    <div class="panel-body" id="docBody"></div>
+  </section>
+
+  <!-- TERMINAL PANEL -->
+  <section class="screen panel-screen" id="screen-terminal" data-screen="terminal">
+    <div class="panel-bar">
+      <button class="icon-btn back-btn" data-close>◂ BACK</button>
+      <h2 class="panel-heading">J.A.R.V.I.S. TERMINAL</h2>
+      <button class="icon-btn" id="voiceTestBtn">🔈 TEST VOICE</button>
+    </div>
+    <div class="panel-body terminal-body">
+      <div class="terminal-log" id="terminalLog" aria-live="polite"></div>
+      <p class="terminal-hint">Try: <code>help</code>, <code>status</code>, <code>scan</code>, <code>archives</code></p>
+      <form id="terminalForm" class="terminal-form" autocomplete="off">
+        <span class="terminal-prompt">&gt;</span>
+        <input type="text" id="terminalInput" class="terminal-input" placeholder="type a command..." maxlength="60">
+      </form>
+    </div>
+  </section>
+
+  <!-- FINAL MISSION -->
+  <section class="screen panel-screen" id="screen-mission" data-screen="mission">
+    <div class="panel-bar">
+      <h2 class="panel-heading warn">⚠ NEW MISSION DETECTED</h2>
+    </div>
+    <div class="panel-body" id="missionBody"></div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
